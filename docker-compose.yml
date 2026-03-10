@@ -1,0 +1,68 @@
+services:
+
+  api-gateway:
+    build: ./api-gateway
+    ports:
+      - "8000:8000"
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py runserver 0.0.0.0:8000"
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+      
+  customer-service:
+    build: ./customer-service
+    ports:
+      - "8001:8000"
+    command: >
+      sh -c "python customer_service/manage.py makemigrations &&
+             python customer_service/manage.py migrate &&
+             python customer_service/manage.py runserver 0.0.0.0:8000"
+
+  book-service:
+    build: ./book-service
+    ports:
+      - "8002:8000"
+    command: >
+      sh -c "python book_service/manage.py makemigrations &&
+             python book_service/manage.py migrate &&
+             python book_service/manage.py runserver 0.0.0.0:8000"
+
+  cart-service:
+    build: ./cart-service
+    ports:
+      - "8003:8000"
+    command: >
+      sh -c "python cart_service/manage.py makemigrations &&
+             python cart_service/manage.py migrate &&
+             python cart_service/manage.py runserver 0.0.0.0:8000"
+
+  order-service:
+    build: ./order-service
+    ports:
+      - "8004:8000"
+    command: >
+      sh -c "python order_service/manage.py makemigrations &&
+             python order_service/manage.py migrate &&
+             python order_service/manage.py runserver 0.0.0.0:8000"
+
+  payment-service:
+    build: ./payment-service
+    ports:
+      - "8005:8000"
+    command: >
+      sh -c "python payment_service/manage.py makemigrations &&
+             python payment_service/manage.py migrate &&
+             python payment_service/manage.py runserver 0.0.0.0:8000"
+
+  shipping-service:
+    build: ./shipping-service
+    ports:
+      - "8006:8000"
+    command: >
+      sh -c "python shipping_service/manage.py makemigrations &&
+             python shipping_service/manage.py migrate &&
+             python shipping_service/manage.py runserver 0.0.0.0:8000"
